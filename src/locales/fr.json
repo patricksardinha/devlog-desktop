@@ -1,0 +1,101 @@
+{
+  "app": {
+    "title": "DevLog Desktop",
+    "tagline": "Journal de sessions développeur, local d'abord"
+  },
+  "nav": {
+    "sessions": "Sessions",
+    "summary": "Résumé hebdomadaire",
+    "search": "Recherche",
+    "settings": "Réglages"
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "toggle": "Basculer le thème"
+  },
+  "language": {
+    "label": "Langue",
+    "en": "Anglais",
+    "fr": "Français"
+  },
+  "ollama": {
+    "available": "Ollama prêt",
+    "unavailable": "Ollama hors ligne",
+    "explainUnavailable": "Démarrez Ollama sur localhost:11434 pour activer les résumés et la recherche. La journalisation fonctionne sans."
+  },
+  "sessions": {
+    "newHeading": "Enregistrer une session",
+    "listHeading": "Sessions récentes",
+    "filters": "Filtres",
+    "fields": {
+      "title": "Titre",
+      "titlePlaceholder": "Sur quoi avez-vous travaillé ?",
+      "duration": "Durée (minutes)",
+      "description": "Description",
+      "descriptionPlaceholder": "Notes sur ce que vous avez fait",
+      "blockers": "Blocages",
+      "blockersPlaceholder": "Ce qui vous a ralenti (optionnel)",
+      "tag": "Tag projet",
+      "tagPlaceholder": "auth, billing, infra…"
+    },
+    "actions": {
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Session enregistrée",
+      "delete": "Supprimer",
+      "clearFilters": "Réinitialiser les filtres"
+    },
+    "filter": {
+      "from": "Du",
+      "to": "Au",
+      "tag": "Tag",
+      "all": "Tous les tags"
+    },
+    "row": {
+      "minutes": "{{count}} min",
+      "noBlockers": "—",
+      "embeddingMissing": "Enregistrée sans embedding (Ollama hors ligne)"
+    },
+    "empty": {
+      "title": "Aucune session",
+      "description": "Utilisez le formulaire ci-dessus pour créer la première."
+    },
+    "emptyFiltered": {
+      "title": "Aucune session ne correspond",
+      "description": "Essayez d'élargir ou de réinitialiser les filtres."
+    }
+  },
+  "summary": {
+    "heading": "Résumé hebdomadaire",
+    "description": "Génère un récapitulatif des 7 derniers jours, prêt à coller dans un standup.",
+    "generate": "Générer le résumé",
+    "generating": "Génération…",
+    "copy": "Copier",
+    "copied": "Copié !",
+    "export": "Exporter en markdown",
+    "noSessions": "Aucune session ces 7 derniers jours.",
+    "error": "Impossible de générer le résumé."
+  },
+  "search": {
+    "heading": "Recherche en langage naturel",
+    "description": "Recherchez parmi toutes les sessions en langage naturel. Embeddings locaux.",
+    "placeholder": "ex : quand ai-je travaillé sur l'auth ?",
+    "submit": "Rechercher",
+    "searching": "Recherche…",
+    "noResults": "Aucune session ne correspond.",
+    "error": "Impossible d'exécuter la recherche.",
+    "score": "score {{value}}"
+  },
+  "settings": {
+    "heading": "Réglages",
+    "themeSection": "Thème",
+    "languageSection": "Langue",
+    "aboutSection": "À propos",
+    "aboutBody": "DevLog Desktop fonctionne entièrement sur votre machine. Aucune donnée ne quitte votre ordinateur."
+  },
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer"
+  }
+}

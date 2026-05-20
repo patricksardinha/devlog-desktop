@@ -1,0 +1,20 @@
+# Node
+node_modules/
+dist/
+.npm/
+
+# Vite
+*.local
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/

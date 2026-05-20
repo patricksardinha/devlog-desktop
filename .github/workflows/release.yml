@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+# macOS deferred per blueprint; the matrix entry is committed-but-commented
+# so the next maintainer can flip it on without re-deriving the config.
+jobs:
+  build:
+    name: Build Windows installers
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
+
+      - run: npm ci
+
+      - name: Build Tauri app (signed)
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          npx tauri build --config '{"bundle":{"createUpdaterArtifacts":true}}'
+
+      - name: Upload installers artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers
+          path: |
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/**/latest.json
+            src-tauri/target/release/bundle/**/*.sig
+
+  publish:
+    name: Publish to releases repo
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installers
+        uses: actions/download-artifact@v4
+        with:
+          name: installers
+          path: dist
+
+      - name: Push to public releases repo
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_PUSH_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          git config --global user.email "release-bot@devlog.local"
+          git config --global user.name "DevLog Release Bot"
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository_owner }}/devlog-desktop-releases.git" releases
+          cd releases
+          mkdir -p "releases/${TAG}"
+          cp -r ../dist/* "releases/${TAG}/"
+          # Also publish latest.json at the root so the updater endpoint resolves.
+          find ../dist -name latest.json -exec cp {} . \;
+          git add .
+          git commit -m "release: ${TAG}"
+          git tag "${TAG}"
+          git push origin HEAD:main
+          git push origin "${TAG}"
+
+# macOS (deferred):
+#   build-macos:
+#     runs-on: macos-latest
+#     steps: <same as `build` with the macOS targets>

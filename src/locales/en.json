@@ -1,0 +1,101 @@
+{
+  "app": {
+    "title": "DevLog Desktop",
+    "tagline": "Local-first developer session log"
+  },
+  "nav": {
+    "sessions": "Sessions",
+    "summary": "Weekly summary",
+    "search": "Search",
+    "settings": "Settings"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "French"
+  },
+  "ollama": {
+    "available": "Ollama ready",
+    "unavailable": "Ollama offline",
+    "explainUnavailable": "Start Ollama at localhost:11434 to enable summaries and search. Session logging still works without it."
+  },
+  "sessions": {
+    "newHeading": "Log a session",
+    "listHeading": "Recent sessions",
+    "filters": "Filters",
+    "fields": {
+      "title": "Title",
+      "titlePlaceholder": "What did you work on?",
+      "duration": "Duration (minutes)",
+      "description": "Description",
+      "descriptionPlaceholder": "Notes on what you did",
+      "blockers": "Blockers",
+      "blockersPlaceholder": "Anything that slowed you down (optional)",
+      "tag": "Project tag",
+      "tagPlaceholder": "auth, billing, infra…"
+    },
+    "actions": {
+      "save": "Save session",
+      "saving": "Saving…",
+      "saved": "Session saved",
+      "delete": "Delete",
+      "clearFilters": "Clear filters"
+    },
+    "filter": {
+      "from": "From",
+      "to": "To",
+      "tag": "Tag",
+      "all": "All tags"
+    },
+    "row": {
+      "minutes": "{{count}} min",
+      "noBlockers": "—",
+      "embeddingMissing": "Saved without embedding (Ollama was offline)"
+    },
+    "empty": {
+      "title": "No sessions yet",
+      "description": "Use the form above to log your first session."
+    },
+    "emptyFiltered": {
+      "title": "No sessions match",
+      "description": "Try clearing or widening your filters."
+    }
+  },
+  "summary": {
+    "heading": "Weekly summary",
+    "description": "Generates a recap of the last 7 days of sessions, ready to paste into a standup.",
+    "generate": "Generate summary",
+    "generating": "Generating…",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "export": "Export as markdown",
+    "noSessions": "No sessions in the last 7 days.",
+    "error": "Could not generate the summary."
+  },
+  "search": {
+    "heading": "Natural language search",
+    "description": "Search across every session in plain language. Powered by local embeddings.",
+    "placeholder": "e.g. when did I work on auth?",
+    "submit": "Search",
+    "searching": "Searching…",
+    "noResults": "No matching sessions.",
+    "error": "Could not run the search.",
+    "score": "score {{value}}"
+  },
+  "settings": {
+    "heading": "Settings",
+    "themeSection": "Theme",
+    "languageSection": "Language",
+    "aboutSection": "About",
+    "aboutBody": "DevLog Desktop runs entirely on your machine. No data leaves your computer."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}
