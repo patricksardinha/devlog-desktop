@@ -4,6 +4,7 @@
 > generate weekly recaps for standups, and search your history in plain
 > language — all on your machine, no cloud, no account.
 
+[![Built with AgentKit](https://img.shields.io/badge/built%20with-AgentKit-7C3AED?style=flat&labelColor=1F2937)](https://github.com/patricksardinha/agentkit-cli)
 [![CI](https://github.com/patricksardinha/devlog-desktop/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Release](https://github.com/patricksardinha/devlog-desktop/actions/workflows/release.yml/badge.svg)](.github/workflows/release.yml)
 ![Platform](https://img.shields.io/badge/platform-Windows-blue)
@@ -353,7 +354,10 @@ documented in [BUILD.md](BUILD.md).
 
 ## Contributing
 
-This repo is laid out around a six-agent decomposition that any
+This repo was scaffolded with [**AgentKit**](https://github.com/patricksardinha/agentkit-cli) —
+a small CLI that decomposes a project blueprint into a sequence of
+specialized agents, each owning a single layer with its own success
+criterion. The result is a codebase laid out around six agents that any
 contributor (or AI assistant) can follow:
 
 1. Read [CLAUDE.md](CLAUDE.md) for codebase conventions
